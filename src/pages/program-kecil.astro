@@ -1,0 +1,208 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const daftarKegiatan = [
+  "Merapikan tempat tidur",
+  "Merapikan baju kotor",
+  "Membersihkan sepatu",
+  "Mencuci piring kotor sendiri",
+  "Menyiram halaman depan",
+  "Membantu adik pakai baju",
+  "Membuka gerbang depan"
+];
+
+const daftarHari = ["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"];
+---
+
+<BaseLayout title="To-do-list Pagi Hari">
+  <div class="papan-tugas">
+    <!-- Bagian Header (Hanya Judul dan Matahari, Bagian Nama Sudah Dihapus) -->
+    <div class="header-area">
+      <div class="judul-box">
+        <h1>To-do-list<br/><span>Pagi Hari</span></h1>
+      </div>
+      
+      <div class="matahari-bulat"></div>
+    </div>
+
+    <p class="petunjuk-edit">*Klik tulisan kegiatan di kotak kuning untuk menggantinya, lalu klik lingkaran hari untuk memberi tanda centang.</p>
+
+    <!-- Tabel Daftar Kegiatan & Hari -->
+    <div class="tabel-wrapper">
+      <div class="tabel-grid">
+        <!-- Baris Header Hari -->
+        <div class="kolom-kosong"></div>
+        {daftarHari.map((hari) => (
+          <div class="header-hari">{hari}</div>
+        ))}
+
+        <!-- Baris Kegiatan (Bisa Diganti-ganti) dan Tombol Checklist -->
+        {daftarKegiatan.map((kegiatan) => (
+          <>
+            <div class="oval-kuning">
+              <input 
+                type="text" 
+                value={kegiatan} 
+                placeholder="Tulis kegiatan..."
+                class="input-kegiatan" 
+                title="Klik untuk mengganti nama kegiatan" 
+              />
+            </div>
+            
+            {daftarHari.map(() => (
+              <div class="sel-hari">
+                <button type="button" class="lingkaran-cek" aria-label="Checklist"></button>
+              </div>
+            ))}
+          </>
+        ))}
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .papan-tugas {
+    background-color: #fdfde3;
+    max-width: 720px;
+    margin: 20px auto;
+    padding: 32px 24px;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    font-family: 'Comic Sans MS', 'Segoe UI', sans-serif;
+    color: #333;
+  }
+
+  .header-area {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #ffffff;
+    padding: 20px 36px;
+    border-radius: 40px;
+    margin-bottom: 16px;
+  }
+
+  .judul-box h1 {
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1.1;
+    margin: 0;
+    color: #2b2b2b;
+  }
+
+  .judul-box span {
+    color: #e5a91a;
+  }
+
+  .matahari-bulat {
+    width: 55px;
+    height: 55px;
+    background-color: #ffcf33;
+    border-radius: 50%;
+    box-shadow: 0 0 0 6px #fff3b0, 0 0 15px rgba(255, 207, 51, 0.7);
+    flex-shrink: 0;
+  }
+
+  .petunjuk-edit {
+    font-size: 0.85rem;
+    color: #666;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+
+  .tabel-wrapper {
+    overflow-x: auto;
+  }
+
+  .tabel-grid {
+    display: grid;
+    grid-template-columns: minmax(220px, 1fr) repeat(7, 42px);
+    gap: 10px 8px;
+    align-items: center;
+  }
+
+  .header-hari {
+    text-align: center;
+    font-weight: bold;
+    font-size: 0.9rem;
+    color: #444;
+  }
+
+  /* Kotak Oval Kuning */
+  .oval-kuning {
+    background-color: #ffe05d;
+    border-radius: 999px;
+    padding: 8px 16px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    transition: box-shadow 0.2s ease;
+  }
+
+  .oval-kuning:focus-within {
+    box-shadow: 0 0 0 3px #e5a91a;
+  }
+
+  /* Teks Kegiatan yang Bisa Diketik / Diganti */
+  .input-kegiatan {
+    width: 100%;
+    border: none;
+    border-bottom: 1px dashed rgba(0, 0, 0, 0.25);
+    background: transparent;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #222;
+    outline: none;
+    cursor: text;
+  }
+
+  .input-kegiatan:focus {
+    border-bottom: 1.5px solid #222;
+  }
+
+  /* Lingkaran Hari yang Bisa Di-checklist */
+  .sel-hari {
+    display: flex;
+    justify-content: center;
+  }
+
+  .lingkaran-cek {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 2px solid #f5d76e;
+    background-color: #faecc0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #ffffff;
+    transition: all 0.2s ease;
+  }
+
+  .lingkaran-cek:hover {
+    background-color: #f3dc8a;
+  }
+
+  .lingkaran-cek.aktif {
+    background-color: #4caf50;
+    border-color: #388e3c;
+  }
+</style>
+
+<script>
+  const semuaTombol = document.querySelectorAll('.lingkaran-cek');
+
+  semuaTombol.forEach((tombol) => {
+    tombol.addEventListener('click', () => {
+      tombol.classList.toggle('aktif');
+      if (tombol.classList.contains('aktif')) {
+        tombol.textContent = "✓";
+      } else {
+        tombol.textContent = "";
+      }
+    });
+  });
+</script>

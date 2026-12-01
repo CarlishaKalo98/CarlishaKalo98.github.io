@@ -1,0 +1,126 @@
+---
+---
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Proyek 2 - Analisis Data</title>
+  <style>
+    body { 
+      font-family: 'Segoe UI', Arial, sans-serif; 
+      /* Latar belakang gradasi biru pastel ke pink lembut + lingkaran gelombang */
+      background-color: #dbeafe;
+      background-image: 
+        radial-gradient(circle at 15% 20%, rgba(147, 197, 253, 0.85) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(251, 207, 232, 0.85) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.7) 0%, transparent 60%),
+        linear-gradient(135deg, #bae6fd 0%, #e0e7ff 50%, #fce7f3 100%);
+      color: #1e293b; 
+      display: flex; 
+      justify-content: center; 
+      align-items: center;
+      min-height: 100vh;
+      padding: 40px 15px; 
+      margin: 0;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Efek lingkaran transparan melengkung seperti pada gambar */
+    .gelombang-1 {
+      position: fixed; top: -100px; left: -100px; width: 450px; height: 450px;
+      border-radius: 50%; border: 60px solid rgba(255, 255, 255, 0.35);
+      pointer-events: none; z-index: 0;
+    }
+    .gelombang-2 {
+      position: fixed; bottom: -120px; right: -80px; width: 500px; height: 500px;
+      border-radius: 50%; border: 70px solid rgba(255, 255, 255, 0.35);
+      pointer-events: none; z-index: 0;
+    }
+
+    .kartu { 
+      background: rgba(255, 255, 255, 0.85); 
+      backdrop-filter: blur(12px);
+      padding: 30px; 
+      border-radius: 20px; 
+      max-width: 550px; 
+      width: 100%; 
+      box-shadow: 0 12px 30px rgba(99, 102, 241, 0.15); 
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      position: relative;
+      z-index: 1;
+    }
+    .label { background: linear-gradient(90deg, #60a5fa, #c084fc); color: white; padding: 5px 14px; border-radius: 20px; font-size: 12px; font-weight: bold; display: inline-block; margin-bottom: 10px; }
+    h1 { margin: 5px 0 10px 0; font-size: 24px; color: #1e293b; }
+    p { color: #475569; font-size: 14px; line-height: 1.5; }
+    input { width: 100%; padding: 12px 15px; border-radius: 10px; border: 2px solid #cbd5e1; background: rgba(255, 255, 255, 0.9); color: #1e293b; font-size: 15px; box-sizing: border-box; margin-top: 10px; outline: none; }
+    input:focus { border-color: #818cf8; }
+    button { width: 100%; padding: 12px; background: linear-gradient(90deg, #3b82f6, #a855f7); color: white; border: none; border-radius: 10px; font-weight: bold; cursor: pointer; margin-top: 12px; font-size: 15px; box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3); transition: 0.2s; }
+    button:hover { opacity: 0.92; transform: translateY(-1px); }
+    .hasil-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
+    .stat-box { background: rgba(255, 255, 255, 0.9); padding: 15px; border-radius: 12px; text-align: center; border: 1px solid #e2e8f0; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+    .stat-label { font-size: 12px; color: #64748b; font-weight: bold; }
+    .stat-angka { font-size: 24px; font-weight: bold; color: #4f46e5; margin-top: 5px; }
+    a.kembali { display: block; text-align: center; margin-top: 25px; color: #475569; text-decoration: none; font-size: 14px; font-weight: bold; }
+    a.kembali:hover { color: #0f172a; }
+  </style>
+</head>
+<body>
+
+  <!-- Ornamen Gelombang Lembut -->
+  <div class="gelombang-1"></div>
+  <div class="gelombang-2"></div>
+
+  <div class="kartu">
+    <span class="label">Analisis Data Statistik</span>
+    <h1>Kalkulator Analisis Data Angka</h1>
+    <p>Masukkan kumpulan angka (pisahkan dengan tanda koma) untuk menganalisis jumlah data, nilai rata-rata, nilai tertinggi, dan nilai terendah.</p>
+    
+    <input type="text" id="inputData" value="75, 80, 92, 68, 85, 90" placeholder="Contoh: 70, 85, 90, 65" />
+    <button onclick="analisisData()">Analisis Data Sekarang</button>
+
+    <div class="hasil-grid">
+      <div class="stat-box">
+        <div class="stat-label">Jumlah Data (N)</div>
+        <div class="stat-angka" id="jumlahData">6</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Rata-Rata (Mean)</div>
+        <div class="stat-angka" id="rataData">81.7</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Nilai Tertinggi (Max)</div>
+        <div class="stat-angka" id="maxData">92</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Nilai Terendah (Min)</div>
+        <div class="stat-angka" id="minData">68</div>
+      </div>
+    </div>
+
+    <a href="/projects" class="kembali">← Kembali ke Daftar Proyek</a>
+  </div>
+
+  <script is:inline>
+    function analisisData() {
+      const teks = document.getElementById('inputData').value;
+      const angkaArray = teks.split(',').map(item => Number(item.trim())).filter(num => !isNaN(num));
+
+      if (angkaArray.length === 0) {
+        alert("Masukkan angka yang valid dipisahkan koma!");
+        return;
+      }
+
+      const jumlah = angkaArray.length;
+      const total = angkaArray.reduce((a, b) => a + b, 0);
+      const rata = total / jumlah;
+      const tertinggi = Math.max(...angkaArray);
+      const terendah = Math.min(...angkaArray);
+
+      document.getElementById('jumlahData').innerText = jumlah;
+      document.getElementById('rataData').innerText = rata.toFixed(1);
+      document.getElementById('maxData').innerText = tertinggi;
+      document.getElementById('minData').innerText = terendah;
+    }
+  </script>
+</body>
+</html>

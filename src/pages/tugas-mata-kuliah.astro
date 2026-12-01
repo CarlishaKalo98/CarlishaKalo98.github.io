@@ -1,0 +1,102 @@
+---
+---
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Proyek 1 - Tugas Mata Kuliah</title>
+  <style>
+    body { 
+      font-family: 'Segoe UI', Arial, sans-serif; 
+      background-color: #f4f3ef;
+      /* Motif kertas kotak-kotak (grid) */
+      background-image: 
+        linear-gradient(#e5e3dc 1px, transparent 1px),
+        linear-gradient(90deg, #e5e3dc 1px, transparent 1px);
+      background-size: 24px 24px;
+      color: #1e293b; 
+      display: flex; 
+      justify-content: center; 
+      align-items: center;
+      min-height: 100vh;
+      padding: 40px 15px; 
+      margin: 0;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Ornamen sudut biru pastel seperti referensi gambar */
+    .blob-atas-kiri {
+      position: fixed; top: -40px; left: -40px; width: 220px; height: 180px;
+      background: #93b5c6; border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+      z-index: 0; opacity: 0.85;
+    }
+    .blob-atas-kanan {
+      position: fixed; top: -30px; right: -30px; width: 260px; height: 160px;
+      background: #64889e; border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+      z-index: 0; opacity: 0.9;
+    }
+    .blob-bawah-kiri {
+      position: fixed; bottom: -40px; left: -30px; width: 200px; height: 220px;
+      background: #7697ab; border-radius: 50% 50% 30% 70% / 50% 60% 40% 50%;
+      z-index: 0; opacity: 0.85;
+    }
+    .blob-bawah-kanan {
+      position: fixed; bottom: -30px; right: -40px; width: 240px; height: 190px;
+      background: #b8d0dc; border-radius: 70% 30% 50% 50% / 30% 60% 40% 70%;
+      z-index: 0; opacity: 0.9;
+    }
+
+    .kartu { 
+      background: rgba(255, 255, 255, 0.92); 
+      backdrop-filter: blur(6px);
+      padding: 30px; 
+      border-radius: 18px; 
+      max-width: 600px; 
+      width: 100%; 
+      box-shadow: 0 10px 30px rgba(100, 136, 158, 0.2); 
+      border: 2px solid #cbd5e1;
+      position: relative;
+      z-index: 1;
+    }
+    .label { background: #64889e; color: white; padding: 5px 14px; border-radius: 20px; font-size: 12px; font-weight: bold; display: inline-block; margin-bottom: 10px; }
+    h1 { margin: 5px 0 15px 0; font-size: 24px; color: #1e293b; }
+    .info-box { background: #f1f5f9; padding: 15px; border-radius: 10px; margin-bottom: 20px; font-size: 14px; line-height: 1.6; color: #334155; border-left: 4px solid #64889e; }
+    .demo-web { background: #ffffff; color: #1e293b; padding: 20px; border-radius: 12px; border: 1px solid #e2e8f0; }
+    .demo-web h3 { margin-top: 0; color: #3b6985; }
+    .grid-fitur { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 15px; }
+    .item { background: #f8fafc; padding: 12px; border-radius: 8px; font-size: 13px; border: 1px solid #e2e8f0; }
+    a.kembali { display: block; text-align: center; margin-top: 25px; color: #475569; text-decoration: none; font-size: 14px; font-weight: bold; }
+    a.kembali:hover { color: #0f172a; }
+  </style>
+</head>
+<body>
+
+  <!-- Ornamen Latar Belakang -->
+  <div class="blob-atas-kiri"></div>
+  <div class="blob-atas-kanan"></div>
+  <div class="blob-bawah-kiri"></div>
+  <div class="blob-bawah-kanan"></div>
+
+  <div class="kartu">
+    <span class="label">Tugas Mata Kuliah: Pemrograman Web Dasar</span>
+    <h1>Perancangan Website Informasi Akademik</h1>
+    
+    <div class="info-box">
+      <strong>Tujuan Tugas:</strong> Menerapkan struktur semantik HTML5 dan tata letak CSS Grid/Flexbox untuk membuat halaman informasi jurusan yang rapi dan responsif di layar HP maupun laptop.
+    </div>
+
+    <div class="demo-web">
+      <h3>Portal Informasi Mahasiswa</h3>
+      <p style="font-size:14px;">Contoh tampilan hasil tugas mata kuliah untuk menampilkan pengumuman jadwal praktikum dan materi perkuliahan.</p>
+      <div class="grid-fitur">
+        <div class="item"><strong>Modul 1:</strong> Pengenalan HTML & Struktur Dasar</div>
+        <div class="item"><strong>Modul 2:</strong> Styling Layout dengan CSS Grid</div>
+        <div class="item"><strong>Modul 3:</strong> Dasar Interaktivitas JavaScript</div>
+        <div class="item"><strong>Modul 4:</strong> Pengenalan Framework Astro</div>
+      </div>
+    </div>
+
+    <a href="/projects" class="kembali">← Kembali ke Daftar Proyek</a>
+  </div>
+</body>
+</html>

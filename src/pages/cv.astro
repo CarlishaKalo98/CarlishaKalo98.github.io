@@ -1,0 +1,72 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import TimeLineElement from "../components/cv/TimeLine.astro";
+---
+
+<BaseLayout title="Tentang Saya" sideBarActiveItemID="cv">
+
+  <div class="mb-5">
+    <div class="text-3xl w-full font-bold">Tentang saya</div>
+  </div>
+
+  <div class="mb-10 text-justify">
+    <p>
+      Mahasiswa S1 Program Studi Statistika di Fakultas Matematika dan Ilmu Pengetahuan Alam (FMIPA), Universitas Cenderawasih. Memiliki ketertarikan kuat pada pengembangan pemrograman, pengolahan data, serta pembuatan konten kreatif.
+    </p>
+  </div>
+
+  <div class="mb-10">
+    <button
+      type="button"
+      onclick="window.print()"
+      class="btn btn-primary"
+    >
+      Unduh CV (PDF)
+    </button>
+  </div>
+    
+  <div class="mb-5">
+    <div class="text-3xl w-full font-bold">Latar Belakang</div>
+  </div>
+
+  <div class="time-line-container grid gap-4 mb-10">
+    <TimeLineElement
+      title="S1 Program Studi Statistika"
+      subtitle="2026 | FMIPA, Universitas Cenderawasih, Jayapura, Indonesia"
+    />
+    <TimeLineElement
+      title="SMA NEGERI 2 JAYAPURA"
+      subtitle="2023 - 2026 | Jayapura, Papua, Indonesia"
+    />
+  </div>
+
+  <div class="mb-5">
+    <div class="text-3xl w-full font-bold">Minat</div>
+  </div>
+
+  <div class="time-line-container mb-10">
+    <TimeLineElement
+      title="Pengembangan keterampilan dalam pemrograman"
+      subtitle="Mempelajari konsep-konsep dasar pemrograman agar mampu mengoperasikannya dengan baik dalam penerapan sehari-hari"
+    />
+    <TimeLineElement
+      title="Penyuntingan Video dan Konten Kreatif"
+      subtitle="Mengeksplorasi teknik dasar editing video"
+    />
+    <TimeLineElement
+      title="Pembelajaran Bahasa Asing"
+      subtitle="Tertarik memahami dan mempraktikkan kosakata dan percakapan bahasa asing untuk komunikasi sehari-hari"
+    />
+  </div>
+
+  <div class="mb-5">
+    <div class="text-3xl w-full font-bold">Keterampilan</div>
+  </div>
+
+  <ul class="list-disc md:columns-1 columns-1 mx-6 mb-10">
+    <li>Mudah mempelajari Bahasa Asing (Sehari-hari)</li>
+    <li>Mampu Bekerja dalam Tim</li>
+    <li>Adaptif di bawah tekanan</li>
+  </ul>
+
+</BaseLayout>

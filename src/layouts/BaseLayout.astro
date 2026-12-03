@@ -238,49 +238,21 @@ const {
         <path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/>
         <path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/>
       </svg>
-      <span id="teksBahasa" style="pointer-events: none;">ID</span>
-    </button>
-
-    <script is:inline>
-      function hubungkanTombolBahasa() {
-        const tombol = document.getElementById('tombolBahasa');
-        const bID = document.getElementById('benderaID');
-        const bEN = document.getElementById('benderaEN');
-        const label = document.getElementById('teksBahasa');
-        if (!tombol) return;
-
-        let lang = document.cookie.includes('googtrans=/id/en') ? 'en' : 'id';
-
-        function updateUI() {
-          const isEN = lang === 'en';
-          if (bID) bID.style.display = isEN ? 'none' : 'block';
-          if (bEN) bEN.style.display = isEN ? 'block' : 'none';
-          if (label) label.textContent = isEN ? 'EN' : 'ID';
-        }
-
-        updateUI();
-
-        tombol.onclick = function () {
-          const keInggris = !document.cookie.includes('googtrans=/id/en');
-          const nilai = keInggris ? '/id/en' : '/id/id';
-          document.cookie = 'googtrans=' + nilai + '; path=/';
-          location.reload();
-        };
-      }
-
-      hubungkanTombolBahasa();
-      document.addEventListener('astro:after-swap', hubungkanTombolBahasa);
+     
     </script>
+    <!-- Tombol Translate Seluruh Halaman (Indonesia - Inggris) -->
+    <div id="google_translate_element" style="position: fixed; bottom: 20px; right: 20px; z-index: 9999; background: #ffffff; padding: 6px 10px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); border: 1px solid #cbd5e1;"></div>
 
-    <div id="google_translate_element" style="display:none;"></div>
-    <script is:inline src="https://google.com"></script>
     <script is:inline>
       function googleTranslateElementInit() {
-        new google.translate.TranslateElement(
-          { pageLanguage: 'id', includedLanguages: 'id,en' },
-          'google_translate_element'
-        );
+        new google.translate.TranslateElement({
+          pageLanguage: 'id',
+          includedLanguages: 'id,en',
+          layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+        }, 'google_translate_element');
       }
     </script>
+    <script is:inline src="https://google.com"></script>
+
   </body>
 </html>

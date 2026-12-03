@@ -3,12 +3,12 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Proyek 1 - Tugas Mata Kuliah</title>
   <style>
     body { 
       font-family: 'Segoe UI', Arial, sans-serif; 
       background-color: #f4f3ef;
-      /* Motif kertas kotak-kotak (grid) */
       background-image: 
         linear-gradient(#e5e3dc 1px, transparent 1px),
         linear-gradient(90deg, #e5e3dc 1px, transparent 1px);
@@ -24,7 +24,7 @@
       overflow-x: hidden;
     }
 
-    /* Ornamen sudut biru pastel seperti referensi gambar */
+    /* Ornamen sudut biru pastel */
     .blob-atas-kiri {
       position: fixed; top: -40px; left: -40px; width: 220px; height: 180px;
       background: #93b5c6; border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
@@ -51,21 +51,132 @@
       backdrop-filter: blur(6px);
       padding: 30px; 
       border-radius: 18px; 
-      max-width: 600px; 
+      max-width: 640px; 
       width: 100%; 
       box-shadow: 0 10px 30px rgba(100, 136, 158, 0.2); 
       border: 2px solid #cbd5e1;
       position: relative;
       z-index: 1;
     }
-    .label { background: #64889e; color: white; padding: 5px 14px; border-radius: 20px; font-size: 12px; font-weight: bold; display: inline-block; margin-bottom: 10px; }
-    h1 { margin: 5px 0 15px 0; font-size: 24px; color: #1e293b; }
-    .info-box { background: #f1f5f9; padding: 15px; border-radius: 10px; margin-bottom: 20px; font-size: 14px; line-height: 1.6; color: #334155; border-left: 4px solid #64889e; }
-    .demo-web { background: #ffffff; color: #1e293b; padding: 20px; border-radius: 12px; border: 1px solid #e2e8f0; }
-    .demo-web h3 { margin-top: 0; color: #3b6985; }
-    .grid-fitur { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 15px; }
-    .item { background: #f8fafc; padding: 12px; border-radius: 8px; font-size: 13px; border: 1px solid #e2e8f0; }
-    a.kembali { display: block; text-align: center; margin-top: 25px; color: #475569; text-decoration: none; font-size: 14px; font-weight: bold; }
+
+    h1 { margin: 0 0 20px 0; font-size: 24px; color: #1e293b; }
+
+    .demo-web { 
+      background: #ffffff; 
+      color: #1e293b; 
+      padding: 20px; 
+      border-radius: 12px; 
+      border: 1px solid #e2e8f0; 
+    }
+
+    .header-portal {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .header-portal h3 { margin: 0; color: #3b6985; font-size: 18px; }
+
+    .btn-tambah {
+      background-color: #64889e;
+      color: #ffffff;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-tambah:hover { background-color: #4f7085; }
+
+    .grid-fitur { 
+      display: grid; 
+      grid-template-columns: 1fr 1fr; 
+      gap: 12px; 
+    }
+
+    @media (max-width: 520px) {
+      .grid-fitur { grid-template-columns: 1fr; }
+    }
+
+    /* Styling kotak modul dinamis */
+    :global(.item-modul) { 
+      background: #f8fafc; 
+      padding: 12px 14px; 
+      border-radius: 10px; 
+      font-size: 13.5px; 
+      border: 1px solid #cbd5e1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    :global(.item-modul:focus-within) {
+      border-color: #64889e;
+      box-shadow: 0 0 0 2px rgba(100, 136, 158, 0.15);
+    }
+
+    :global(.modul-atas) {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    :global(.judul-modul) {
+      font-weight: 700;
+      color: #3b6985;
+      font-size: 13px;
+    }
+
+    :global(.btn-hapus) {
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      padding: 0 4px;
+      line-height: 1;
+      border-radius: 4px;
+    }
+
+    :global(.btn-hapus:hover) {
+      color: #ef4444;
+      background-color: #fee2e2;
+    }
+
+    :global(.input-materi) {
+      width: 100%;
+      box-sizing: border-box;
+      border: none;
+      border-bottom: 1px dashed #cbd5e1;
+      background: transparent;
+      font-family: inherit;
+      font-size: 13.5px;
+      color: #1e293b;
+      padding: 4px 0;
+      outline: none;
+    }
+
+    :global(.input-materi:focus) {
+      border-bottom: 1.5px solid #64889e;
+    }
+
+    a.kembali { 
+      display: block; 
+      text-align: center; 
+      margin-top: 25px; 
+      color: #475569; 
+      text-decoration: none; 
+      font-size: 14px; 
+      font-weight: bold; 
+    }
     a.kembali:hover { color: #0f172a; }
   </style>
 </head>
@@ -78,25 +189,86 @@
   <div class="blob-bawah-kanan"></div>
 
   <div class="kartu">
-    <span class="label">Tugas Mata Kuliah: Pemrograman Web Dasar</span>
     <h1>Perancangan Website Informasi Akademik</h1>
-    
-    <div class="info-box">
-      <strong>Tujuan Tugas:</strong> Menerapkan struktur semantik HTML5 dan tata letak CSS Grid/Flexbox untuk membuat halaman informasi jurusan yang rapi dan responsif di layar HP maupun laptop.
-    </div>
 
     <div class="demo-web">
-      <h3>Portal Informasi Mahasiswa</h3>
-      <p style="font-size:14px;">Contoh tampilan hasil tugas mata kuliah untuk menampilkan pengumuman jadwal praktikum dan materi perkuliahan.</p>
-      <div class="grid-fitur">
-        <div class="item"><strong>Modul 1:</strong> Pengenalan HTML & Struktur Dasar</div>
-        <div class="item"><strong>Modul 2:</strong> Styling Layout dengan CSS Grid</div>
-        <div class="item"><strong>Modul 3:</strong> Dasar Interaktivitas JavaScript</div>
-        <div class="item"><strong>Modul 4:</strong> Pengenalan Framework Astro</div>
+      <div class="header-portal">
+        <h3>Portal Informasi Mahasiswa</h3>
+        <button type="button" id="btnTambahModul" class="btn-tambah">+ Tambah Modul</button>
       </div>
+
+      <div class="grid-fitur" id="daftarModul"></div>
     </div>
 
     <a href="/projects" class="kembali">← Kembali ke Daftar Proyek</a>
   </div>
+
+  <script is:inline>
+    const daftarModulEl = document.getElementById("daftarModul");
+    const btnTambahModul = document.getElementById("btnTambahModul");
+
+    // Awalnya hanya 1 modul sesuai permintaan
+    let dataModul = JSON.parse(localStorage.getItem("portal_modul_list")) || [
+      "Pengenalan HTML & Struktur Dasar"
+    ];
+
+    function simpanData() {
+      localStorage.setItem("portal_modul_list", JSON.stringify(dataModul));
+    }
+
+    function renderModul() {
+      daftarModulEl.innerHTML = "";
+
+      dataModul.forEach((isiMateri, index) => {
+        const kotak = document.createElement("div");
+        kotak.className = "item-modul";
+
+        // Baris atas: Label "Modul X:" dan tombol hapus
+        const barisAtas = document.createElement("div");
+        barisAtas.className = "modul-atas";
+
+        const label = document.createElement("span");
+        label.className = "judul-modul";
+        label.textContent = `Modul ${index + 1}:`;
+
+        const btnHapus = document.createElement("button");
+        btnHapus.type = "button";
+        btnHapus.className = "btn-hapus";
+        btnHapus.title = "Hapus modul ini";
+        btnHapus.textContent = "×";
+        btnHapus.addEventListener("click", () => {
+          dataModul.splice(index, 1);
+          simpanData();
+          renderModul();
+        });
+
+        barisAtas.appendChild(label);
+        barisAtas.appendChild(btnHapus);
+
+        // Kolom input teks materi yang bisa langsung diubah-ubah
+        const input = document.createElement("input");
+        input.type = "text";
+        input.className = "input-materi";
+        input.value = isiMateri;
+        input.placeholder = "Tulis materi modul...";
+        input.addEventListener("input", (e) => {
+          dataModul[index] = e.target.value;
+          simpanData();
+        });
+
+        kotak.appendChild(barisAtas);
+        kotak.appendChild(input);
+        daftarModulEl.appendChild(kotak);
+      });
+    }
+
+    btnTambahModul.addEventListener("click", () => {
+      dataModul.push("Materi modul baru...");
+      simpanData();
+      renderModul();
+    });
+
+    renderModul();
+  </script>
 </body>
 </html>

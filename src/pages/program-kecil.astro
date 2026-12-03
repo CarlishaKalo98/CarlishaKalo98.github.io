@@ -1,61 +1,36 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-
-const daftarKegiatan = [
-  "Merapikan tempat tidur",
-  "Merapikan baju kotor",
-  "Membersihkan sepatu",
-  "Mencuci piring kotor sendiri",
-  "Menyiram halaman depan",
-  "Membantu adik pakai baju",
-  "Membuka gerbang depan"
-];
-
-const daftarHari = ["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"];
 ---
 
 <BaseLayout title="To-do-list Pagi Hari">
   <div class="papan-tugas">
-    <!-- Bagian Header (Hanya Judul dan Matahari, Bagian Nama Sudah Dihapus) -->
+    <!-- Bagian Header -->
     <div class="header-area">
       <div class="judul-box">
-        <h1>To-do-list<br/><span>Pagi Hari</span></h1>
+        <h1>To-do-list<br /><span>Pagi Hari</span></h1>
       </div>
-      
-      <div class="matahari-bulat"></div>
+      <div class="matahari-bulat" aria-hidden="true"></div>
     </div>
 
-    <p class="petunjuk-edit">*Klik tulisan kegiatan di kotak kuning untuk menggantinya, lalu klik lingkaran hari untuk memberi tanda centang.</p>
+    <div class="baris-info">
+      <p class="petunjuk-edit">
+        *Klik teks kegiatan di kotak kuning untuk mengedit, lalu klik lingkaran hari untuk memberi centang.
+      </p>
+      <button type="button" id="btnReset" class="tombol-reset">Reset Centang</button>
+    </div>
 
     <!-- Tabel Daftar Kegiatan & Hari -->
     <div class="tabel-wrapper">
-      <div class="tabel-grid">
-        <!-- Baris Header Hari -->
+      <div class="tabel-grid" id="tabelGrid">
+        <!-- Header Hari -->
         <div class="kolom-kosong"></div>
-        {daftarHari.map((hari) => (
-          <div class="header-hari">{hari}</div>
-        ))}
-
-        <!-- Baris Kegiatan (Bisa Diganti-ganti) dan Tombol Checklist -->
-        {daftarKegiatan.map((kegiatan) => (
-          <>
-            <div class="oval-kuning">
-              <input 
-                type="text" 
-                value={kegiatan} 
-                placeholder="Tulis kegiatan..."
-                class="input-kegiatan" 
-                title="Klik untuk mengganti nama kegiatan" 
-              />
-            </div>
-            
-            {daftarHari.map(() => (
-              <div class="sel-hari">
-                <button type="button" class="lingkaran-cek" aria-label="Checklist"></button>
-              </div>
-            ))}
-          </>
-        ))}
+        <div class="header-hari">Sen</div>
+        <div class="header-hari">Sel</div>
+        <div class="header-hari">Rab</div>
+        <div class="header-hari">Kam</div>
+        <div class="header-hari">Jum</div>
+        <div class="header-hari">Sab</div>
+        <div class="header-hari">Min</div>
       </div>
     </div>
   </div>
@@ -65,11 +40,11 @@ const daftarHari = ["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"];
   .papan-tugas {
     background-color: #fdfde3;
     max-width: 720px;
-    margin: 20px auto;
+    margin: 24px auto;
     padding: 32px 24px;
     border-radius: 20px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
-    font-family: 'Comic Sans MS', 'Segoe UI', sans-serif;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     color: #333;
   }
 
@@ -104,15 +79,40 @@ const daftarHari = ["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"];
     flex-shrink: 0;
   }
 
+  .baris-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+
   .petunjuk-edit {
     font-size: 0.85rem;
     color: #666;
-    margin-bottom: 20px;
-    text-align: center;
+    margin: 0;
+  }
+
+  .tombol-reset {
+    background-color: #ff7043;
+    color: #ffffff;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+  }
+
+  .tombol-reset:hover {
+    background-color: #f4511e;
   }
 
   .tabel-wrapper {
     overflow-x: auto;
+    padding-bottom: 8px;
   }
 
   .tabel-grid {
@@ -129,21 +129,20 @@ const daftarHari = ["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"];
     color: #444;
   }
 
-  /* Kotak Oval Kuning */
-  .oval-kuning {
+  /* Menggunakan :global() agar style terbaca oleh elemen yang dibuat JavaScript */
+  :global(.oval-kuning) {
     background-color: #ffe05d;
     border-radius: 999px;
     padding: 8px 16px;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
     transition: box-shadow 0.2s ease;
   }
 
-  .oval-kuning:focus-within {
+  :global(.oval-kuning:focus-within) {
     box-shadow: 0 0 0 3px #e5a91a;
   }
 
-  /* Teks Kegiatan yang Bisa Diketik / Diganti */
-  .input-kegiatan {
+  :global(.input-kegiatan) {
     width: 100%;
     border: none;
     border-bottom: 1px dashed rgba(0, 0, 0, 0.25);
@@ -153,20 +152,18 @@ const daftarHari = ["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"];
     font-weight: 600;
     color: #222;
     outline: none;
-    cursor: text;
   }
 
-  .input-kegiatan:focus {
+  :global(.input-kegiatan:focus) {
     border-bottom: 1.5px solid #222;
   }
 
-  /* Lingkaran Hari yang Bisa Di-checklist */
-  .sel-hari {
+  :global(.sel-hari) {
     display: flex;
     justify-content: center;
   }
 
-  .lingkaran-cek {
+  :global(.lingkaran-cek) {
     width: 34px;
     height: 34px;
     border-radius: 50%;
@@ -182,27 +179,94 @@ const daftarHari = ["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"];
     transition: all 0.2s ease;
   }
 
-  .lingkaran-cek:hover {
+  :global(.lingkaran-cek:hover) {
     background-color: #f3dc8a;
   }
 
-  .lingkaran-cek.aktif {
+  :global(.lingkaran-cek.aktif) {
     background-color: #4caf50;
     border-color: #388e3c;
   }
 </style>
 
 <script>
-  const semuaTombol = document.querySelectorAll('.lingkaran-cek');
+  const kegiatanDefault = [
+    "Merapikan tempat tidur",
+    "Merapikan baju kotor",
+    "Membersihkan sepatu",
+    "Mencuci piring kotor sendiri",
+    "Menyiram halaman depan",
+    "Membantu adik pakai baju",
+    "Membuka gerbang depan"
+  ];
 
-  semuaTombol.forEach((tombol) => {
-    tombol.addEventListener('click', () => {
-      tombol.classList.toggle('aktif');
-      if (tombol.classList.contains('aktif')) {
-        tombol.textContent = "✓";
-      } else {
-        tombol.textContent = "";
+  const tabelGrid = document.getElementById("tabelGrid");
+  const btnReset = document.getElementById("btnReset");
+
+  // Ambil data tersimpan atau gunakan default
+  let daftarKegiatan = JSON.parse(localStorage.getItem("todo_kegiatan")) || kegiatanDefault;
+  let statusCentang = JSON.parse(localStorage.getItem("todo_centang")) || {};
+
+  function renderTabel() {
+    if (!tabelGrid) return;
+
+    daftarKegiatan.forEach((kegiatan, barisIdx) => {
+      // Buat kotak input kegiatan
+      const divOval = document.createElement("div");
+      divOval.className = "oval-kuning";
+
+      const input = document.createElement("input");
+      input.type = "text";
+      input.value = kegiatan;
+      input.placeholder = "Tulis kegiatan...";
+      input.className = "input-kegiatan";
+      input.title = "Klik untuk mengganti nama kegiatan";
+
+      input.addEventListener("input", (e) => {
+        daftarKegiatan[barisIdx] = e.target.value;
+        localStorage.setItem("todo_kegiatan", JSON.stringify(daftarKegiatan));
+      });
+
+      divOval.appendChild(input);
+      tabelGrid.appendChild(divOval);
+
+      // Buat 7 lingkaran hari (Sen - Min)
+      for (let hariIdx = 0; hariIdx < 7; hariIdx++) {
+        const kunci = `${barisIdx}-${hariIdx}`;
+        const divSel = document.createElement("div");
+        divSel.className = "sel-hari";
+
+        const tombol = document.createElement("button");
+        tombol.type = "button";
+        tombol.className = "lingkaran-cek";
+        tombol.setAttribute("aria-label", `Checklist hari ke-${hariIdx + 1}`);
+
+        if (statusCentang[kunci]) {
+          tombol.classList.add("aktif");
+          tombol.textContent = "✓";
+        }
+
+        tombol.addEventListener("click", () => {
+          const aktif = tombol.classList.toggle("aktif");
+          tombol.textContent = aktif ? "✓" : "";
+          statusCentang[kunci] = aktif;
+          localStorage.setItem("todo_centang", JSON.stringify(statusCentang));
+        });
+
+        divSel.appendChild(tombol);
+        tabelGrid.appendChild(divSel);
       }
     });
+  }
+
+  btnReset?.addEventListener("click", () => {
+    statusCentang = {};
+    localStorage.removeItem("todo_centang");
+    document.querySelectorAll(".lingkaran-cek").forEach((btn) => {
+      btn.classList.remove("aktif");
+      btn.textContent = "";
+    });
   });
+
+  renderTabel();
 </script>
